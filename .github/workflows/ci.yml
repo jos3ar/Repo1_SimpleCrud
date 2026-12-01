@@ -1,0 +1,23 @@
+name: CI-CD Simple CRUD
+
+on:
+  push:
+    branches:
+      - "**"
+
+jobs:
+  build-and-deploy:
+    runs-on: self-hosted
+
+    steps:
+      - name: Descargar codigo
+        uses: actions/checkout@v4
+
+      - name: Verificar Docker Compose
+        run: docker compose config
+
+      - name: Construir y desplegar aplicacion
+        run: docker compose up -d --build
+
+      - name: Verificar contenedores
+        run: docker compose ps
